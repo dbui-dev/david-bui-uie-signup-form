@@ -1,0 +1,115 @@
+<div class="layout">
+  <section aria-labelledby="signup-heading">
+    <h1 id="signup-heading" i18n="@@signup.heading">Sign up for updates</h1>
+    <p class="lede" i18n="@@signup.lede">
+      Be the first to hear about new features, tips and releases. One email a month, at most.
+    </p>
+    <ul>
+      <li i18n="@@signup.benefit.features">Early access to new features</li>
+      <li i18n="@@signup.benefit.tips">Practical tips from our product team</li>
+      <li i18n="@@signup.benefit.unsubscribe">Unsubscribe at any time</li>
+    </ul>
+  </section>
+
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      @if (state() === 'success') {
+        <div class="success">
+          <h2 appFocusOnRender i18n="@@signup.success.heading">Thanks, {{ firstName() }}!</h2>
+          <p i18n="@@signup.success.body">
+            You're signed up. Check your inbox for a confirmation email.
+          </p>
+          <button mat-stroked-button type="button" (click)="restart()" i18n="@@signup.again">
+            Sign up another person
+          </button>
+        </div>
+      } @else {
+        <form
+          [formGroup]="form"
+          (ngSubmit)="submit()"
+          aria-labelledby="signup-heading"
+          [attr.aria-busy]="state() === 'submitting' || null"
+          novalidate
+        >
+          @if (state() === 'error') {
+            <div class="error" role="alert">
+              <p>{{ errorMessage() }}</p>
+              <button mat-button type="submit" i18n="@@signup.retry">Try again</button>
+            </div>
+          }
+
+          <p class="small" i18n="@@signup.allRequired">All fields are required.</p>
+
+          <div class="names">
+            <mat-form-field hideRequiredMarker>
+              <mat-label i18n="@@signup.firstName">First name</mat-label>
+              <input
+                matInput
+                formControlName="firstName"
+                autocomplete="given-name"
+                maxlength="50"
+                required
+              />
+              <mat-error i18n="@@signup.firstName.required">Enter your first name.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field hideRequiredMarker>
+              <mat-label i18n="@@signup.lastName">Last name</mat-label>
+              <input
+                matInput
+                formControlName="lastName"
+                autocomplete="family-name"
+                maxlength="50"
+                required
+              />
+              <mat-error i18n="@@signup.lastName.required">Enter your last name.</mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field hideRequiredMarker>
+            <mat-label i18n="@@signup.email">Email address</mat-label>
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="254"
+              required
+            />
+            <mat-hint i18n="@@signup.email.hint">
+              We'll only use this to send you product updates.
+            </mat-hint>
+            @if (form.controls.email.hasError('required')) {
+              <mat-error i18n="@@signup.email.required">Enter your email address.</mat-error>
+            } @else {
+              <mat-error i18n="@@signup.email.format">
+                Enter an email address in the format name&#64;example.com.
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            class="submit"
+            type="submit"
+            [disabled]="state() === 'submitting'"
+            disabledInteractive
+          >
+            @if (state() === 'submitting') {
+              <ng-container i18n="@@signup.submitting">Signing up…</ng-container>
+            } @else {
+              <ng-container i18n="@@signup.submit">Sign up</ng-container>
+            }
+          </button>
+        </form>
+
+        <p class="small" i18n="@@signup.privacy">
+          We use your name and email only to send product updates. You can unsubscribe at any time
+          from any email.
+        </p>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

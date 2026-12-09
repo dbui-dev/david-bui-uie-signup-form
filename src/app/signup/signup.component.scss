@@ -1,0 +1,60 @@
+.layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+
+  @media (min-width: 960px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font: var(--mat-sys-display-small);
+}
+
+.lede,
+.small {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.small {
+  font: var(--mat-sys-body-small);
+}
+
+mat-card-content {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.names {
+  display: grid;
+  gap: 0 1rem;
+
+  @media (min-width: 600px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.error {
+  padding: 0.25rem 1rem;
+  border-radius: var(--mat-sys-corner-small);
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.success {
+  text-align: center;
+}
