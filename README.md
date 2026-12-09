@@ -74,9 +74,7 @@ company: ['', Validators.maxLength(100)],
 </mat-form-field>
 ```
 
-Then add `company` to `SignupRequest` and run `npm run i18n:extract`. If the form grows to many
-conditional or multi-step questions, a form library such as [ngx-formly](https://formly.dev/)
-with its Material theme would be the next step.
+Then add `company` to `SignupRequest` and run `npm run i18n:extract`.
 
 ## Internationalisation
 
@@ -153,3 +151,16 @@ Automated scans find only some WCAG issues, so keyboard and screen reader checks
   mock serves manual testing and the E2E tests.
 - **Error messages come from the app, not the server.** A 409 says the email is already signed
   up; anything else gets a generic message, so server details never reach the screen.
+
+## Scope, and what I'd do next
+
+The code is kept to the size of the brief (60–120 minutes), so a reviewer can follow the whole
+flow in one component. Patterns I'd add once there is a reason for them:
+
+- **Split `SignupComponent`** into a presentational form and a container once the form is reused
+  or a second form appears. On a larger app I'd do this from the start, to keep components
+  presentational by default.
+- **An HTTP interceptor for error mapping** once there is more than one endpoint.
+- **A schema-driven form library** ([ngx-formly](https://formly.dev/)) if questions become
+  conditional or multi-step.
+- **An async validator** for "email already registered".
