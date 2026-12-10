@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.ico binary
 *.png binary
+
+# Generated test reports: keep as-is and hide from diffs and language stats.
+docs/test-reports/** -diff linguist-generated

@@ -119,6 +119,22 @@ The axe reports are also written to `axe-report/`, one HTML file per project, co
 state. Open one in a browser to see violations, passed rules and items that need a manual check.
 Automated scans find only some WCAG issues, so keyboard and screen reader checks are still needed.
 
+## Test reports
+
+> These reports are included in the repo to show the results of the tests without having to run
+> the app. Normally they would be left out of the repo and git-ignored, as `coverage/`,
+> `playwright-report/` and `axe-report/` are here.
+
+| Report                                                              | Result                                                 |
+| ------------------------------------------------------------------- | ------------------------------------------------------ |
+| [Unit test coverage](docs/screenshots/test-reports/coverage.png)    | 8 tests; 99% of statements, 100% of branches and lines |
+| [Playwright](docs/screenshots/test-reports/playwright.png)          | 10 E2E tests passed, with each axe report attached     |
+| [axe (desktop, light, idle)](docs/screenshots/test-reports/axe.png) | 16 scans, no WCAG 2.2 AA violations                    |
+
+The links are screenshots, because GitHub shows HTML files as source. The full reports are in
+[`docs/test-reports/`](docs/test-reports/): open them from a local clone in a browser. They are
+snapshots from `npm run test:coverage` and `npm run e2e`.
+
 ## Accessibility
 
 - Material form fields give every input a visible label, and link its hint and error with

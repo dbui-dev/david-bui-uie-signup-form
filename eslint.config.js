@@ -13,6 +13,7 @@ module.exports = defineConfig([
       '.angular/',
       'playwright-report/',
       'axe-report/',
+      'docs/test-reports/',
       'test-results/',
     ],
   },
